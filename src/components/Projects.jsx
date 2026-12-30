@@ -9,6 +9,7 @@ import authImg from '../assets/image2.png';
 import ecommImg from '../assets/image3.png';
 import proImg from '../assets/image4.png';
 import financeImg from '../assets/image5.png';
+import aiResumeImg from '../assets/ai-resume-analyzer.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,14 @@ export default function Projects() {
   const container = useRef(null);
 
   const projects = [
+    {
+      title: 'AI Resume Analyzer',
+      description: 'Upload a resume PDF and paste a job description to get an AI match score, matched and missing skills, ATS checks and improvement suggestions. Built with React, Node.js, Express, Multer and the Google Gemini API, deployed on Render.',
+      image: aiResumeImg,
+      tags: ['React', 'Node.js', 'Express', 'Gemini AI', 'Render'],
+      github: 'https://github.com/alnafeel02/ai-resume-analyzer',
+      live: 'https://ai-resume-analyzer-4x9g.onrender.com/'
+    },
     {
       title: 'Finance Management Portal',
       description: 'A web portal where users submit loan requests and track approval status, with an admin view for reviewing applications and approval metrics. Built with React and Node.js, deployed on Vercel.',
