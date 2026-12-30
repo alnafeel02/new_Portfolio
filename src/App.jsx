@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import CodeWindow from './components/CodeWindow';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
@@ -15,6 +16,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <CodeWindow />
         <About />
         <Experience />
         <Projects />
