@@ -22,22 +22,22 @@ export default function About() {
     {
       title: 'Frontend Development',
       icon: <Code2 size={22} className="cat-icon blue" />,
-      skills: ['React', 'TypeScript', 'JavaScript (ES6+)', 'Next.js', 'Redux', 'HTML5 & CSS3', 'Tailwind CSS', 'GSAP Animations', 'Responsive Web Design']
+      skills: ['React', 'TypeScript', 'JavaScript (ES6+)', 'Next.js', 'Redux', 'React Router', 'Material UI', 'Axios', 'Vite', 'HTML5 & CSS3', 'Tailwind CSS', 'GSAP Animations', 'Flutter', 'Responsive Web Design']
     },
     {
       title: 'Backend Engineering',
       icon: <Server size={22} className="cat-icon purple" />,
-      skills: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication', 'Server Middleware', 'PHP & WordPress']
+      skills: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication', 'Multer', 'Supabase', 'Server Middleware', 'PHP & WordPress']
     },
     {
       title: 'Database & Data Systems',
       icon: <Database size={22} className="cat-icon green" />,
-      skills: ['MongoDB', 'Mongoose ODM', 'SQL', 'Data Modeling', 'CRUD Operations']
+      skills: ['MongoDB', 'Mongoose ODM', 'MySQL', 'SQL', 'Data Modeling', 'CRUD Operations']
     },
     {
       title: 'Tools & Cloud Deployment',
       icon: <Wrench size={22} className="cat-icon orange" />,
-      skills: ['Git & GitHub', 'Vercel', 'Render', 'VS Code', 'npm / Vite', 'Postman', 'Figma']
+      skills: ['Git & GitHub', 'GitHub Actions', 'CI/CD', 'Vercel', 'Render', 'VS Code', 'npm', 'Postman', 'Figma']
     }
   ];
 
