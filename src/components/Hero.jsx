@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Code2, CheckCircle2, Terminal, Sparkles, Download } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -6,8 +6,17 @@ import './Hero.css';
 import profileImg from '../assets/nafee.jpeg';
 import resume from '../assets/AlNafeel_FullStackDeveloper.pdf';
 
+const ROTATING_WORDS = ['React frontends', 'Node.js REST APIs', 'MongoDB applications', 'Next.js websites', 'TypeScript interfaces'];
+
 export default function Hero() {
   const container = useRef(null);
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setWordIndex((i) => (i + 1) % ROTATING_WORDS.length), 2400);
+    return () => clearInterval(id);
+  }, []);
 
   useGSAP(() => {
     // Short, near-simultaneous entrance so hero content is never hidden
@@ -48,6 +57,11 @@ export default function Hero() {
 
             <p className="hero-description">
               Full Stack Developer with 2+ years of experience building responsive web applications with React, TypeScript, Next.js, Node.js, Express and MongoDB. Currently based in Dubai, UAE and available to join immediately.
+            </p>
+
+            <p className="hero-rotating" aria-hidden="true">
+              I build <span key={wordIndex} className="rotating-word">{ROTATING_WORDS[wordIndex]}</span>
+              <span className="rotating-cursor" />
             </p>
 
             <div className="hero-actions">

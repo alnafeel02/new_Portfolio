@@ -249,3 +249,97 @@
   color: var(--text-muted);
 }
 
+
+/* Banner animation */
+.hero-orb-1 { animation: orb-drift-1 14s ease-in-out infinite alternate; }
+.hero-orb-2 { animation: orb-drift-2 18s ease-in-out infinite alternate; }
+
+@keyframes orb-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(90px, 60px) scale(1.15); }
+}
+
+@keyframes orb-drift-2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-80px, -70px) scale(0.95); }
+}
+
+.hero-title .gradient-text,
+.hero-title .gradient-text-alt {
+  background-size: 220% auto;
+  animation: gradient-shift 6s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-shift {
+  from { background-position: 0% center; }
+  to { background-position: 100% center; }
+}
+
+.hero-description { margin-bottom: 14px; }
+
+.hero-rotating {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 32px;
+  min-height: 1.6em;
+}
+
+.rotating-word {
+  display: inline-block;
+  color: var(--accent-color);
+  animation: word-in 0.45s ease both;
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rotating-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 5px;
+  vertical-align: -0.12em;
+  background: var(--accent-color);
+  animation: cursor-blink 0.9s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+.stat-top { animation: badge-float 5s ease-in-out infinite; }
+.stat-bottom { animation: badge-float 6s ease-in-out 1.2s infinite; }
+
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.card-glow-ring { animation: glow-breathe 5s ease-in-out infinite alternate; }
+
+@keyframes glow-breathe {
+  from { opacity: 0.22; }
+  to { opacity: 0.45; }
+}
+
+.tech-chip { animation: chip-float 4.5s ease-in-out infinite; }
+.tech-chip:nth-child(2) { animation-delay: 0.4s; }
+.tech-chip:nth-child(3) { animation-delay: 0.8s; }
+.tech-chip:nth-child(4) { animation-delay: 1.2s; }
+.tech-chip:nth-child(5) { animation-delay: 1.6s; }
+
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-1, .hero-orb-2, .hero-title .gradient-text, .hero-title .gradient-text-alt,
+  .rotating-word, .rotating-cursor, .stat-top, .stat-bottom, .card-glow-ring, .tech-chip {
+    animation: none;
+  }
+}
