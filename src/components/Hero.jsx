@@ -1,54 +1,28 @@
 import { useRef } from 'react';
-import { ArrowRight, Code2, CheckCircle2, Terminal, Sparkles } from 'lucide-react';
+import { ArrowRight, Code2, CheckCircle2, Terminal, Sparkles, Download } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import './Hero.css';
 import profileImg from '../assets/nafee.jpeg';
+import resume from '../assets/AlNafeel_FullStackDeveloper.pdf';
 
 export default function Hero() {
   const container = useRef(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline();
-
-    tl.from('.hero-badge', {
-      y: 20,
-      opacity: 0,
-      duration: 0.7,
-      ease: 'power3.out'
-    })
-    .from('.hero-title', {
-      y: 30,
-      opacity: 0,
-      duration: 0.9,
-      ease: 'power3.out'
-    }, '-=0.4')
-    .from('.hero-description', {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out'
-    }, '-=0.5')
-    .from('.hero-actions', {
-      y: 20,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out'
-    }, '-=0.5')
-    .from('.hero-image-card', {
-      scale: 0.9,
-      opacity: 0,
-      duration: 1,
-      ease: 'back.out(1.4)'
-    }, '-=0.8')
-    .from('.floating-stat', {
-      y: 15,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 0.6,
-      ease: 'power3.out'
-    }, '-=0.4');
-
+    // Short, near-simultaneous entrance so hero content is never hidden
+    // waiting for its turn in a long timeline.
+    gsap.from(
+      '.hero-badge, .hero-title, .hero-description, .hero-actions, .hero-tech-highlights, .hero-image-card, .floating-stat',
+      {
+        y: 18,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'opacity,transform'
+      }
+    );
   }, { scope: container });
 
   return (
@@ -63,17 +37,17 @@ export default function Hero() {
           <div className="hero-content">
             <div className="hero-badge">
               <span className="pulse-dot" />
-              <span>Available for New Projects</span>
+              <span>Based in Dubai, UAE · Immediate Joiner</span>
             </div>
 
             <h1 className="hero-title">
-              Hi, I'm <span className="gradient-text">Al Nafeel</span>.
+              Hi, I'm <span className="gradient-text">Al Nafeel</span>
               <br />
-              Building Next-Gen <span className="gradient-text-alt">Web Experiences</span>.
+              <span className="gradient-text-alt">MERN / Full Stack Developer</span>
             </h1>
 
             <p className="hero-description">
-              Full Stack Developer specializing in responsive React frontend architectures, sleek visual design systems, and robust Node.js backend solutions.
+              Full Stack Developer with 2+ years of experience building responsive web applications with React, TypeScript, Next.js, Node.js, Express and MongoDB. Currently based in Dubai, UAE and available to join immediately.
             </p>
 
             <div className="hero-actions">
@@ -83,13 +57,17 @@ export default function Hero() {
               <a href="#contact" className="btn btn-outline">
                 <Terminal size={18} /> Contact Me
               </a>
+              <a href={resume} download="AL_NAFEEL_FULLSTACKDEVELOPER.pdf" className="btn btn-outline">
+                <Download size={18} /> Download Resume
+              </a>
             </div>
 
             <div className="hero-tech-highlights">
-              <span className="tech-chip"><Sparkles size={14} /> React 19</span>
+              <span className="tech-chip"><Sparkles size={14} /> React</span>
+              <span className="tech-chip"><Sparkles size={14} /> TypeScript</span>
+              <span className="tech-chip"><Sparkles size={14} /> Next.js</span>
               <span className="tech-chip"><Sparkles size={14} /> Node.js</span>
-              <span className="tech-chip"><Sparkles size={14} /> JavaScript</span>
-              <span className="tech-chip"><Sparkles size={14} /> Full Stack</span>
+              <span className="tech-chip"><Sparkles size={14} /> MongoDB</span>
             </div>
           </div>
 
@@ -105,7 +83,7 @@ export default function Hero() {
                   <Code2 size={16} />
                 </div>
                 <div>
-                  <div className="stat-title">Full Stack</div>
+                  <div className="stat-title">Full Stack Developer</div>
                   <div className="stat-sub">React & Node.js</div>
                 </div>
               </div>

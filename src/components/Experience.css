@@ -1,0 +1,78 @@
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.experience-card,
+.education-card {
+  padding: 32px 36px;
+}
+
+.experience-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.education-card .experience-card-top {
+  margin-bottom: 0;
+}
+
+.experience-role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.education-icon {
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.experience-company {
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-top: 2px;
+}
+
+.experience-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.experience-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.experience-desc {
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .experience-card,
+  .education-card {
+    padding: 24px;
+  }
+
+  .experience-meta {
+    align-items: flex-start;
+  }
+}

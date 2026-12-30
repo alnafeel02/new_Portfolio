@@ -20,7 +20,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="footer-sub">
-              Crafting digital experiences with modern web technologies.
+              MERN / Full Stack Developer based in Dubai, UAE.
             </p>
           </div>
 

@@ -18,15 +18,15 @@ export default function Projects() {
   const projects = [
     {
       title: 'Finance Management Portal',
-      description: 'A responsive financial application enabling users to submit loan requests, check approval metrics, track payment history, and view dynamic dashboards.',
+      description: 'A web portal where users submit loan requests and track approval status, with an admin view for reviewing applications and approval metrics. Built with React and Node.js, deployed on Vercel.',
       image: financeImg,
-      tags: ['React', 'JavaScript', 'Node.js', 'Vercel'],
+      tags: ['React', 'Node.js', 'REST API', 'Vercel'],
       github: 'https://github.com/alnafeel02/finance_project',
       live: 'https://finance-project-green.vercel.app/'
     },
     {
       title: 'Yoga & Mindfulness Platform',
-      description: 'A holistic wellness platform offering video class streaming, user progress tracking, and personalized scheduling for daily mindfulness practice.',
+      description: 'A course platform for yoga and mindfulness with video classes, progress tracking and personalised recommendations. Built with React, Tailwind CSS and GSAP animations.',
       image: yogaImg,
       tags: ['React', 'Tailwind CSS', 'GSAP', 'Vercel'],
       github: 'https://github.com/alnafeel02/Yoga_Course_Project',
@@ -34,7 +34,7 @@ export default function Projects() {
     },
     {
       title: 'Modern E-Commerce Store',
-      description: 'Full-featured online shop with interactive product filtering, dynamic shopping cart drawer, checkout workflow, and responsive UI.',
+      description: 'An e-commerce store with product filtering, cart drawer and checkout flow, connected to a REST API. Built with React and state management.',
       image: ecommImg,
       tags: ['React', 'State Management', 'REST API', 'Vercel'],
       github: 'https://github.com/alnafeel02/e-commerce-nafy',
@@ -42,7 +42,7 @@ export default function Projects() {
     },
     {
       title: 'Profile Management Dashboard',
-      description: 'Comprehensive administration system featuring full CRUD user operations, image file uploads, dynamic data tables, and dark mode controls.',
+      description: 'A full-stack CRUD dashboard for managing user profiles with image uploads, search and filtering. Built with React, Node.js, Express and MongoDB.',
       image: proImg,
       tags: ['React', 'Node.js', 'Express', 'MongoDB'],
       github: 'https://github.com/alnafeel02/Profile_Management_Project',
@@ -50,7 +50,7 @@ export default function Projects() {
     },
     {
       title: 'JWT Auth & Security Suite',
-      description: 'Full-stack user authentication engine with JSON Web Tokens, password encryption, role-based access control, and OAuth integration.',
+      description: 'A secure authentication system with JWT tokens, password encryption and role-based access control. Built with Node.js, Express and MongoDB, deployed on Render.',
       image: authImg,
       tags: ['Node.js', 'Express', 'JWT', 'MongoDB', 'Render'],
       github: 'https://github.com/alnafeel02/Authentication_Project1',
@@ -107,7 +107,7 @@ export default function Projects() {
                   <span className="dot dot-green" />
                 </div>
                 <div className="browser-address">
-                  <span>{project.title.toLowerCase().replace(/\s+/g, '-')}.app</span>
+                  <span>{new URL(project.live).hostname}</span>
                 </div>
               </div>
 

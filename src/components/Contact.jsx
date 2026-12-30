@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Mail, Github, Instagram, Linkedin, Send, Copy, Check, MapPin, Briefcase, MessageSquare, ChevronDown, Clock, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Mail, Github, Linkedin, Phone, Send, Copy, Check, MapPin, Briefcase, MessageSquare, ChevronDown, Clock, Sparkles, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,10 +14,9 @@ export default function Contact() {
   
   // Form State
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const email = 'alnafeel10207@gmail.com';
+  const email = 'alnafeel08@gmail.com';
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(email);
@@ -28,32 +27,36 @@ export default function Contact() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!formState.name || !formState.email || !formState.message) return;
-    
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormState({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 1200);
+
+    const subject = encodeURIComponent(formState.subject || 'Job Opportunity / Project Inquiry');
+    const body = encodeURIComponent(
+      `Hi Al Nafeel,
+
+${formState.message}
+
+From: ${formState.name} (${formState.email})`
+    );
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   const faqs = [
     {
-      question: 'What services or project types do you specialize in?',
-      answer: 'I specialize in full-stack web application development, custom React frontend design systems, RESTful API architecture with Node.js and Express, MongoDB database integration, and responsive web performance optimization.'
+      question: 'Are you available to join immediately?',
+      answer: 'Yes. I am currently based in Dubai, UAE and available to join immediately. I would require an employer employment visa.'
     },
     {
-      question: 'Are you available for full-time engineering roles or freelance work?',
-      answer: 'Yes! I am actively open to full-time Software Engineer / Full Stack Developer positions (Remote or Hybrid) as well as select freelance projects.'
+      question: 'What roles are you looking for?',
+      answer: 'Full Stack / MERN Developer and Frontend Developer roles in the UAE.'
     },
     {
-      question: 'What is your typical turnaround time for a web project?',
-      answer: 'Small to medium-sized projects (e.g. landing pages, calculators, portfolio dashboards) typically take 1 to 2 weeks. Comprehensive full-stack platforms take 2 to 4 weeks depending on scope.'
+      question: 'Are you open to relocation within the UAE?',
+      answer: 'Yes, I am open to roles across Dubai, Abu Dhabi, Sharjah and other Emirates.'
     },
     {
       question: 'How do we get started working together?',
-      answer: 'Simply send me a message through the contact form below or drop an email directly to alnafeel10207@gmail.com. I will review your requirements and respond with an initial roadmap within 24 hours.'
+      answer: 'Simply send me a message through the contact form below, email me at alnafeel08@gmail.com, or message me on WhatsApp at +971 56 694 9861.'
     }
   ];
 
@@ -71,10 +74,10 @@ export default function Contact() {
       url: 'https://www.linkedin.com/in/al-nafeel02/'
     },
     {
-      name: 'Instagram',
-      handle: '@al_nafeel02',
-      icon: <Instagram size={22} />,
-      url: 'https://www.instagram.com/al_nafeel02/'
+      name: 'WhatsApp',
+      handle: '+971 56 694 9861',
+      icon: <Phone size={22} />,
+      url: 'https://wa.me/971566949861'
     }
   ];
 
@@ -108,10 +111,10 @@ export default function Contact() {
             <Send size={14} /> Get In Touch
           </span>
           <h2 className="section-title">
-            Let's Build Something <span className="gradient-text">Extraordinary</span>
+            Let's <span className="gradient-text">Work Together</span>
           </h2>
           <p className="section-subtitle">
-            Have a project in mind, a job opportunity, or just want to chat tech? Send a message or connect directly.
+            Looking for a Full Stack / MERN Developer in the UAE? Send a message or connect directly — I am based in Dubai and available to join immediately.
           </p>
         </div>
 
@@ -119,15 +122,15 @@ export default function Contact() {
         <div className="contact-info-pills-row">
           <div className="info-pill">
             <MapPin size={16} className="info-icon" />
-            <span>Available Worldwide / Remote</span>
+            <span>Based in Dubai, UAE</span>
           </div>
           <div className="info-pill">
             <Briefcase size={16} className="info-icon" />
-            <span>Full-Time & Freelance</span>
+            <span>Immediate Joiner</span>
           </div>
           <div className="info-pill">
             <Clock size={16} className="info-icon" />
-            <span>Under 24h Response Time</span>
+            <span>Full-Time Roles</span>
           </div>
         </div>
 
@@ -143,8 +146,8 @@ export default function Contact() {
             {submitted ? (
               <div className="form-success-message">
                 <CheckCircle2 size={42} className="success-icon" />
-                <h4>Message Received!</h4>
-                <p>Thank you for reaching out, {formState.name || 'friend'}! I will get back to you within 24 hours.</p>
+                <h4>Opening Your Mail App…</h4>
+                <p>Your message is ready to send to {email}. You can also reach me on WhatsApp at +971 56 694 9861.</p>
               </div>
             ) : (
               <form onSubmit={handleFormSubmit} className="contact-form">
@@ -196,14 +199,8 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary form-submit-btn" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    <span>Sending Message...</span>
-                  ) : (
-                    <>
-                      <Send size={18} /> Send Message
-                    </>
-                  )}
+                <button type="submit" className="btn btn-primary form-submit-btn">
+                  <Send size={18} /> Send Message
                 </button>
               </form>
             )}

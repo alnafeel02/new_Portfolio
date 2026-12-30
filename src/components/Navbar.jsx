@@ -17,7 +17,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 30);
 
       // Section tracking
-      const sections = ['about', 'projects', 'contact'];
+      const sections = ['about', 'experience', 'projects', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -51,6 +51,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'About', href: '#about', id: 'about' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];

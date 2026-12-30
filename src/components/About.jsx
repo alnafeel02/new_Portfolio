@@ -12,32 +12,32 @@ export default function About() {
   const container = useRef(null);
 
   const stats = [
+    { number: '2+', label: 'Years of Development Experience' },
     { number: '5+', label: 'Live Applications Deployed' },
-    { number: '100%', label: 'Responsive Design Precision' },
-    { number: '10+', label: 'Tech Stack Frameworks' },
-    { number: '24/7', label: 'Continuous Learning Mindset' },
+    { number: '10+', label: 'Technologies & Tools' },
+    { number: 'MCA', label: 'Master of Computer Applications' },
   ];
 
   const skillCategories = [
     {
       title: 'Frontend Development',
       icon: <Code2 size={22} className="cat-icon blue" />,
-      skills: ['React 19', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Tailwind CSS', 'GSAP Animations', 'Responsive Web Design']
+      skills: ['React', 'TypeScript', 'JavaScript (ES6+)', 'Next.js', 'Redux', 'HTML5 & CSS3', 'Tailwind CSS', 'GSAP Animations', 'Responsive Web Design']
     },
     {
       title: 'Backend Engineering',
       icon: <Server size={22} className="cat-icon purple" />,
-      skills: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication', 'OAuth Integration', 'Server Middleware']
+      skills: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT Authentication', 'Server Middleware', 'PHP & WordPress']
     },
     {
       title: 'Database & Data Systems',
       icon: <Database size={22} className="cat-icon green" />,
-      skills: ['MongoDB', 'Mongoose ODM', 'Data Modeling', 'CRUD Operations', 'JSON Querying', 'Data Security']
+      skills: ['MongoDB', 'Mongoose ODM', 'SQL', 'Data Modeling', 'CRUD Operations']
     },
     {
       title: 'Tools & Cloud Deployment',
       icon: <Wrench size={22} className="cat-icon orange" />,
-      skills: ['Git & GitHub', 'Figma Design', 'Vercel Deployment', 'Render Cloud', 'VS Code', 'Npm / Vite']
+      skills: ['Git & GitHub', 'Vercel', 'Render', 'VS Code', 'npm / Vite', 'Postman', 'Figma']
     }
   ];
 
@@ -71,10 +71,10 @@ export default function About() {
             <Sparkles size={14} /> About Me
           </span>
           <h2 className="section-title">
-            Crafting Digital Solutions with <span className="gradient-text">Passion & Precision</span>
+            Building Practical Web Applications, <span className="gradient-text">End to End</span>
           </h2>
           <p className="section-subtitle">
-            A comprehensive look into my technical background, core competencies, and full-stack skills.
+            Full Stack Developer based in Dubai, UAE, available to join immediately.
           </p>
         </div>
 
@@ -96,19 +96,23 @@ export default function About() {
               <GraduationCap size={22} className="heading-icon blue" /> My Journey & Background
             </h3>
             <p className="about-paragraph">
-              I am a dedicated Full Stack Developer focused on turning complex ideas into seamless, elegant software applications. 
-              My development methodology centers around user-centric design, clean modular code, and high-performance server architectures.
+              I am a Full Stack Developer with 2+ years of experience in the MERN stack.
+              I build complete web applications — responsive React frontends, REST APIs
+              with Node.js and Express, and MongoDB databases with secure JWT
+              authentication.
             </p>
             <p className="about-paragraph">
-              Over the course of my projects, I have engineered full-featured applications ranging from responsive loan & finance calculators 
-              to video-streaming wellness platforms and secure JWT authentication providers. I pay meticulous attention to micro-interactions, responsive breakpoints, and API route efficiency.
+              My projects include an e-commerce store, a finance management portal, and
+              role-based authentication systems, all deployed live on Vercel and Render.
+              I hold an MCA from Measi Institute of Information Technology, Chennai, and
+              I am currently based in Dubai, UAE, available to join immediately.
             </p>
             
             <div className="strengths-checklist">
-              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> Modern React 19 Ecosystem & Hooks</div>
-              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> REST API Architecture & Express Middleware</div>
-              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> MongoDB Database Modeling & Aggregations</div>
-              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> Responsive Glassmorphism Design Systems</div>
+              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> React, TypeScript, Next.js & Redux frontend development</div>
+              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> REST API architecture with Node.js, Express & JWT authentication</div>
+              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> MongoDB data modeling with Mongoose</div>
+              <div className="check-item"><CheckCircle2 size={16} className="check-icon" /> Responsive UI design with Tailwind CSS</div>
             </div>
 
             <div className="resume-cta-wrapper">
